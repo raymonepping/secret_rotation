@@ -219,6 +219,7 @@ app-up: ## (changes state) Start the rotator, Vault Agent, API and web UI (build
 	@podman image exists localhost/srot-api:local && podman image exists localhost/srot-web:local || ./scripts/app-build.sh
 	@$(MAKE) --no-print-directory network
 	@./scripts/compose.sh app up -d
+	@./scripts/compose.sh app rm -f volume-init # finished one-shot
 	@$(MAKE) --no-print-directory open
 
 app-down: ## (changes state) Stop the app stack
@@ -227,6 +228,7 @@ app-down: ## (changes state) Stop the app stack
 app-rebuild: ## (changes state) Rebuild the images and recreate api and web (after editing app/)
 	@./scripts/app-build.sh $(TARGETS)
 	@./scripts/compose.sh app up -d --force-recreate api web
+	@./scripts/compose.sh app rm -f volume-init # recreated as a dependency; finished one-shot
 
 open: ## Print the UI address
 	@echo "Vault Secret Theatre: http://127.0.0.1:$$(bash -c '. ./scripts/common.sh && srot_conf SROT_PORT_WEB')"

@@ -41,6 +41,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Database `librarydemo` → `hospital`; Vault connects as `vault_mgmt`
   (CREATEROLE, not a superuser). Names come from `config/defaults.env`.
 
+### Fixed
+
+- Both Vault nodes bound AppRole user lockout to 30 s (`user_lockout "approle"`): with the default 15 minutes, a rotator or agent retrying a rejected secret-id locks itself out after the rotator has already re-issued it (seen in key_rotation).
+
 ### Removed
 
 - `compose.yml` and its hardcoded password and `../shared` bind mount.
